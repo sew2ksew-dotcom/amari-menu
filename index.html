@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMARI — Kitchen Menu</title>
+<meta name="description" content="AMARI Kitchen Menu — Small Plates, Entrées and Desserts.">
+<style>
+  :root{
+    --serif: Georgia, "Times New Roman", Times, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --script: "Snell Roundhand", "Apple Chancery", "Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive;
+    --ink:#222222;
+    --muted:#6b6b6b;
+    --tag:#8a8a8a;
+    --line:#d8cfc0;
+    --frame:#c9bda6;
+    --paper:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:#f7f6f3;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- sheet with thin inset frame, like the original ---------- */
+  .wrap{padding:14px 10px 30px}
+  .sheet{
+    position:relative;
+    max-width:1080px;margin:0 auto;
+    background:var(--paper);
+    padding:34px 22px 30px;
+  }
+  .sheet::before{
+    content:"";position:absolute;inset:10px;
+    border:1px solid var(--frame);
+    pointer-events:none;
+  }
+  .content{position:relative;padding:14px 14px 10px}
+
+  /* ---------- header ---------- */
+  header{text-align:center}
+  h1{
+    font-family:var(--sans);font-weight:300;
+    font-size:clamp(38px,10vw,58px);
+    letter-spacing:.32em;text-indent:.32em;
+    line-height:1.1;color:#1c1c1c;
+  }
+  .subtitle{
+    font-family:var(--script);font-style:italic;font-weight:400;
+    font-size:clamp(22px,5.5vw,30px);
+    color:#5c564c;margin-top:2px;
+  }
+  .header-rule{height:1px;background:var(--line);margin:26px 0 0}
+
+  /* ---------- columns ---------- */
+  .columns{margin-top:6px}
+  .col-right section:first-child{margin-top:34px}
+
+  /* ---------- sections & items ---------- */
+  section{margin-top:34px}
+  section:first-child{margin-top:28px}
+  h2{
+    font-family:var(--serif);font-weight:400;font-size:20px;
+    letter-spacing:.22em;text-transform:uppercase;color:#1c1c1c;
+    padding-bottom:10px;border-bottom:1px solid var(--line);
+  }
+  .item{margin-top:22px}
+  .item-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+  .item-name{font-size:16px;font-weight:700;color:#1c1c1c}
+  .price{font-size:15.5px;font-weight:400;color:#333;white-space:nowrap}
+  .tags{font-size:11.5px;color:var(--tag);margin-top:3px}
+  .desc{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:3px}
+  .desc .add{display:block;color:#444;margin-top:1px}
+
+  .subs{margin:14px 0 0 18px}
+  .sub{margin-top:16px}
+  .sub:first-child{margin-top:0}
+  .sub .item-name{font-size:15px}
+  .sub .price{font-size:15px}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:44px;padding-top:20px;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  footer .allergies{font-size:13.5px;color:#333}
+  footer .fine{
+    font-size:11px;line-height:1.55;color:var(--tag);
+    margin:6px auto 0;max-width:56ch;
+  }
+
+  /* ---------- desktop: two columns like the original ---------- */
+  @media (min-width:860px){
+    .wrap{padding:28px 20px 44px}
+    .sheet{padding:44px 40px 38px}
+    .sheet::before{inset:14px}
+    .content{padding:18px 26px 12px}
+    .columns{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      column-gap:0;
+      margin-top:0;
+    }
+    .col-left{padding-right:44px}
+    .col-right{
+      padding-left:44px;
+      border-left:1px solid var(--line);
+    }
+    .col-right section:first-child{margin-top:28px}
+    .desc{font-size:13.5px}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    @page{size:A4;margin:10mm}
+    body{background:#fff}
+    .wrap{padding:0}
+    .sheet{max-width:none;padding:26px 30px 22px}
+    .sheet::before{inset:8px}
+    .content{padding:12px 18px 8px}
+    h1{font-size:44px}
+    .subtitle{font-size:24px}
+    .columns{
+      display:grid;grid-template-columns:1fr 1fr;column-gap:0;
+    }
+    .col-left{padding-right:34px}
+    .col-right{padding-left:34px;border-left:1px solid var(--line)}
+    .col-right section:first-child{margin-top:28px}
+    section{margin-top:26px}
+    .item,.sub{break-inside:avoid}
+    .item{margin-top:17px}
+    .desc{font-size:12px}
+    .item-name{font-size:14px}
+    .price{font-size:13.5px}
+    h2{font-size:17px}
+    footer{margin-top:30px}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="sheet">
+    <div class="content">
+      <header>
+        <h1>AMARI</h1>
+        <p class="subtitle">Kitchen Menu</p>
+        <div class="header-rule" aria-hidden="true"></div>
+      </header>
+
+      <div class="columns">
+        <div class="col-left">
+          <section aria-labelledby="small-plates">
+            <h2 id="small-plates">Small Plates</h2>
+
+            <article class="item">
+              <div class="item-head"><h3 class="item-name">AMARI House Fries</h3><span class="price">$8</span></div>
+              <p class="tags">Gluten · Dairy</p>
+              <p class="desc">Crispy fries tossed in AMARI House Seasoning and served with AMARI House Sauce.
+              <span class="add">Upgrade to Truffle Parmesan Fries +$2</span></p>
+            </article>
+
+            <article class="item">
+              <div class="item-head"><h3 class="item-name">Mozzarella Sticks (7)</h3><span class="price">$12</span></div>
+              <p class="tags">Gluten · Dairy</p>
+              <p class="desc">Seven crispy mozzarella sticks served with warm marinara sauce.</p>
+            </article>
+
+            <article class="item">
+              <div class="item-head"><h3 class="item-name">AMARI Wings (6)</h3><span class="price">$15</span></div>
+              <p class="tags">Gluten · Dairy</p>
+              <p class="desc">Six crispy seasoned wings tossed in your choice of BBQ, Buffalo, Hot Honey, Wet Lemon Pepper, or Dry Lemon Pepper. Served with your choice of Ranch or Blue Cheese.</p>
+            </article>
+
+            <article class="item">
+              <div class="item-head"><h3 class="item-name">Garlic Butter Shrimp (8)</h3><span class="price">$18</span></div>
+              <p class="tags">Shellfish · Dairy · Spicy</p>
+              <p class="desc">Eight jumbo 16/20 shrimp sautéed with garlic-herb butter, crushed red pepper, dry white wine, fresh lemon, and herbs.</p>
+            </article>
+
+            <article class="item">
+              <div class="item-head"><h3 class="item-name">AMARI Sliders</h3><span class="price">$18</span></div>
+              <p class="tags">Gluten · Dairy</p>
+              <p class="desc">Three sliders with your choice of Beef or Hot Honey Chicken.
+              <span class="add">Add fries +$4</span></p>
+              <div class="subs">
+                <div class="sub">
+                  <div class="item-head"><h4 class="item-name">Beef Sliders</h4></div>
+                  <p class="desc">Seasoned beef topped with American cheese, caramelized onions, pickles, and AMARI House Sauce on toasted slider buns.</p>
+                </div>
+                <div class="sub">
+                  <div class="item-head"><h4 class="item-name">Hot Honey Chicken Sliders</h4></div>
+                  <p class="desc">Crispy chicken topped with American cheese, pickles, AMARI House Sauce, and Hot Honey on toasted slider buns.</p>
+                </div>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <div class="col-right">
+          <section aria-labelledby="entrees">
+            <h2 id="entrees">Entrées</h2>
+
+            <article class="item">
+              <div class="item-head"><h3 class="item-name">Cajun Alfredo Pasta</h3></div>
+              <p class="tags">Gluten · Dairy</p>
+              <p class="desc">Penne pasta tossed in a rich, creamy Cajun Alfredo sauce with Parmesan and herbs.</p>
+              <div class="subs">
+                <div class="sub">
+                  <div class="item-head"><h4 class="item-name">Chicken</h4><span class="price">$26</span></div>
+                  <p class="desc">Seasoned chicken tossed with penne in creamy Cajun Alfredo sauce, finished with Parmesan and herbs.</p>
+                </div>
+                <div class="sub">
+                  <div class="item-head"><h4 class="item-name">Shrimp</h4><span class="price">$30</span></div>
+                  <p class="desc">Jumbo shrimp tossed with penne in creamy Cajun Alfredo sauce, finished with Parmesan and herbs.</p>
+                </div>
+                <div class="sub">
+                  <div class="item-head"><h4 class="item-name">Chicken &amp; Shrimp</h4><span class="price">$32</span></div>
+                  <p class="desc">Seasoned chicken and jumbo shrimp tossed with penne in creamy Cajun Alfredo sauce, finished with Parmesan and herbs.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="item">
+              <div class="item-head"><h3 class="item-name">Steak Frites</h3><span class="price">$36</span></div>
+              <p class="tags">Gluten · Dairy</p>
+              <p class="desc">Ten-ounce seasoned New York strip grilled to the guest's requested temperature, rested and sliced over Truffle Parmesan Fries, finished with Mint Chimichurri Butter and served with Worcestershire Garlic Steak Jus.</p>
+            </article>
+          </section>
+
+          <section aria-labelledby="desserts">
+            <h2 id="desserts">Desserts</h2>
+
+            <article class="item">
+              <div class="item-head"><h3 class="item-name">New York Cheesecake</h3><span class="price">$9</span></div>
+              <p class="tags">Gluten · Dairy</p>
+              <p class="desc">Rich and creamy New York-style cheesecake finished with your choice of strawberry or caramel drizzle and whipped cream.</p>
+            </article>
+          </section>
+        </div>
+      </div>
+
+      <footer>
+        <p class="allergies">Please inform your server of any allergies.</p>
+        <p class="fine">Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.</p>
+      </footer>
+    </div>
+  </main>
+</div>
+</body>
+</html>
